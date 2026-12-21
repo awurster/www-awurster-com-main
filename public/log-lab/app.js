@@ -1,5 +1,5 @@
-import {MAX_BYTES,matches,failed,exportRows,toCSV,chronological,sourceStats,dailyBins} from './core.mjs';
-import {sampleEvents} from './sample.mjs';
+import {MAX_BYTES,matches,failed,exportRows,toCSV,chronological,sourceStats,dailyBins} from './core.mjs?v=0.2.1';
+import {sampleEvents} from './sample.mjs?v=0.2.1';
 const $=id=>document.getElementById(id);let events=[],filtered=[],page=0,worker=null,timeout=null,dateFilter=null,timelineRows=[];const PAGE=100;
 
 function status(t,error=false){$('status').textContent=t;$('status').classList.toggle('error',error)}
@@ -44,7 +44,7 @@ function render(){
  $('page').textContent=filtered.length?((page*PAGE+1)+'–'+Math.min(filtered.length,(page+1)*PAGE)+' of '+filtered.length.toLocaleString()):'0 events';$('prev').disabled=page===0;$('next').disabled=(page+1)*PAGE>=filtered.length;for(const id of ['csv','json','print'])$(id).disabled=!filtered.length;
 }
 function stop(){if(worker)worker.terminate();worker=null;clearTimeout(timeout)}
-$('file').onchange=()=>{const file=$('file').files[0];$('file').value='';if(!file)return;const format=file.name.split('.').pop().toLowerCase();if(!['json','jsonl','ndjson','csv'].includes(format)||file.size>MAX_BYTES){status('Unsupported file or file exceeds 20 MB.',true);return;}stop();$('clear').disabled=false;status('Parsing file locally…');worker=new Worker('worker.mjs',{type:'module'});worker.onmessage=e=>{stop();if(e.data.error){status('Import rejected: '+e.data.error,true);$('clear').disabled=!events.length;}else setData(e.data.rows)};worker.onerror=()=>{stop();status('Import worker unavailable; run from local HTTP server.',true);$('clear').disabled=!events.length};timeout=setTimeout(()=>{stop();status('Import timed out; use a smaller file.',true);$('clear').disabled=!events.length},30000);worker.postMessage({file,format})}
+$('file').onchange=()=>{const file=$('file').files[0];$('file').value='';if(!file)return;const format=file.name.split('.').pop().toLowerCase();if(!['json','jsonl','ndjson','csv'].includes(format)||file.size>MAX_BYTES){status('Unsupported file or file exceeds 20 MB.',true);return;}stop();$('clear').disabled=false;status('Parsing file locally…');worker=new Worker('worker.mjs?v=0.2.1',{type:'module'});worker.onmessage=e=>{stop();if(e.data.error){status('Import rejected: '+e.data.error,true);$('clear').disabled=!events.length;}else setData(e.data.rows)};worker.onerror=()=>{stop();status('Import worker unavailable; run from local HTTP server.',true);$('clear').disabled=!events.length};timeout=setTimeout(()=>{stop();status('Import timed out; use a smaller file.',true);$('clear').disabled=!events.length},30000);worker.postMessage({file,format})}
 $('sample').onclick=()=>{stop();setData(sampleEvents());$('case').hidden=false;status(fmt(events.length)+' fictional events loaded across 30 days.');};
 $('date-clear').onclick=()=>{dateFilter=null;update()};
 $('clear').onclick=()=>{stop();setData([]);status('All imported data cleared from the app. Downloaded files are not removed.')};

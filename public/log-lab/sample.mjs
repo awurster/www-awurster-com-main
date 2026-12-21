@@ -1,5 +1,5 @@
 // Fictional investigation only. Deterministic, no real organization, person or IP.
-import {normalize,chronological} from './core.mjs';
+import {normalize,chronological} from './core.mjs?v=0.2.1';
 export const SAMPLE_NAME='The unfamiliar session';
 export const SAMPLE_START='2026-04-01', SAMPLE_END='2026-04-30';
 const people=Array.from({length:24},(_,i)=>'analyst-'+String(i+1).padStart(2,'0')+'@northstar.example.invalid');
