@@ -16,6 +16,16 @@ export default function Home() {
           <strong>Tocar</strong><span>Interactive instrument</span><FiArrowUpRight size={32}/>
         </div>
       </Link>
+      <a href="/flow" className={styles.project}>
+        <div className={styles.row}>
+          <svg width="37" height="36" viewBox="0 0 37 36" aria-hidden="true">
+            {[0,1,2,3].map(row => [0,1,2,3,4].map(col =>
+              <rect key={row*5+col} x={col*7.5} y={4+row*7.5} width="6" height="6" rx="1" fill="currentColor" opacity={(row+col)%3===0 || row===3 ? 1 : .28}/>
+            ))}
+          </svg>
+          <strong>Flow</strong><span>Four-track sampler &amp; sequencer · Shipped</span><FiArrowUpRight size={32}/>
+        </div>
+      </a>
     </div>
     <nav aria-label="Social and contact">
       <a href="https://www.linkedin.com/in/awurster-sec/" aria-label="LinkedIn" title="LinkedIn"><FaLinkedin/></a>
