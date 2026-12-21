@@ -1,4 +1,4 @@
-LogLab prototype
-Source: https://github.com/awurster/simple-py-log-parser/tree/898683bfd81664b8fe7a53f5a32ce9d1cfa280c5
+LogLab v0.2.0 prototype
+Source: https://github.com/awurster/simple-py-log-parser/tree/74bf5090c4aa430e89260d4d13345d020fc60c20
 License: GPL-3.0; see LICENSE.txt.
 The deployed JavaScript, HTML and CSS are the corresponding source.
