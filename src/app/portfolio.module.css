@@ -1,0 +1,73 @@
+.desktop {
+  --ink: #1c1915;
+  --paper: #fff8e9;
+  color: var(--ink);
+  background: radial-gradient(#4d381b30 .75px, transparent .9px) 0 0/5px 5px, #ecdbba;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5svh, 60px);
+  padding: 28px 0 max(32px, env(safe-area-inset-bottom));
+  font-family: var(--font-geist-mono), monospace;
+}
+.window {
+  width: min(91%, 1140px, max(620px, 150svh));
+  background: var(--paper);
+  border: 3px solid;
+  box-shadow: 7px 7px var(--ink);
+}
+.window header, .row, .desktop nav, .desktop nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.window header { gap: 14px; padding: 9px 11px; border-bottom: 3px solid; }
+.window header span {
+  flex: 1;
+  height: 22px;
+  background: repeating-linear-gradient(currentColor 0 2px, transparent 2px 5px);
+}
+.window h1 { font-size: clamp(17px, 2vw, 21px); font-weight: 750; line-height: 1.2; letter-spacing: -.055em; }
+.project { display: block; }
+.scene { overflow: hidden; background: #f7e9cd; }
+.art { width: 100%; aspect-ratio: 960 / 420; background: url('/hills.svg') center / cover no-repeat; }
+.row { border-top: 3px solid; gap: clamp(10px,2vw,22px); padding: 16px clamp(14px,3vw,34px); }
+.row strong { font: bold clamp(26px,3vw,38px)/1 Arial,sans-serif; letter-spacing: -.05em; }
+.row span { font-size: 15px; letter-spacing: -.04em; }
+.row svg:last-child { margin-left: auto; }
+.desktop nav { gap: 22px; }
+.desktop nav a {
+  font-size: 26px;
+  width: 54px;
+  height: 51px;
+  background: var(--paper);
+  border: 2.5px solid;
+  border-radius: 5px;
+  box-shadow: 4px 4px var(--ink);
+}
+.desktop a:focus-visible { outline: 4px dashed var(--ink); outline-offset: 7px; }
+.desktop nav a:hover, .project:hover .row, .project:focus-visible .row {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.desktop nav a:active { transform: translate(3px,3px); box-shadow: 1px 1px var(--ink); }
+@media (max-aspect-ratio: 1/1) {
+  .art { height: min(54svh, 91vw); }
+}
+@media (max-width: 550px) {
+  .window { box-shadow: 5px 5px var(--ink); }
+  .row { display: grid; grid-template-columns: auto 1fr auto; gap: 3px 12px; }
+  .row svg { grid-row: 1 / 3; }
+  .row svg:last-child { grid-column: 3; }
+  .row span { font-size: clamp(11px,3vw,14px); }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .window { width: min(85%, max(340px, 118svh)); }
+  .desktop { gap: 16px; padding: 10px 0 14px; }
+  .window header { padding: 4px 9px; }
+  .row { padding: 6px 12px; }
+  .desktop nav a { height: 42px; width: 46px; }
+}

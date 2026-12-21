@@ -1,0 +1,4 @@
+/*
+  Content-Security-Policy: frame-src https://www-awurster-com-nextjs-v2025.pages.dev; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
