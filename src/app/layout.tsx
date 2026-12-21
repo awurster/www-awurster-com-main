@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "awurster.com — Portfolio",
+  icons: { icon: { url: "/favicon.svg?v=moon", type: "image/svg+xml", sizes: "any" } },
   description: "Interactive projects and experiments in sound and form.",
 };
 

@@ -1,11 +1,23 @@
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="2" y="2" width="8" height="8" rx="2" fill="#23232a"/>
-  <rect x="12" y="2" width="8" height="8" rx="2" fill="#35353f"/>
-  <rect x="22" y="2" width="8" height="8" rx="2" fill="#18181b"/>
-  <rect x="2" y="12" width="8" height="8" rx="2" fill="#2a2a33"/>
-  <rect x="12" y="12" width="8" height="8" rx="2" fill="#bdbdbd"/>
-  <rect x="22" y="12" width="8" height="8" rx="2" fill="#23232a"/>
-  <rect x="2" y="22" width="8" height="8" rx="2" fill="#35353f"/>
-  <rect x="12" y="22" width="8" height="8" rx="2" fill="#18181b"/>
-  <rect x="22" y="22" width="8" height="8" rx="2" fill="#2a2a33"/>
-</svg> 
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Sandy moon</title>
+  <style>
+    .small { display: none }
+    @media (max-width: 24px) {
+      .full { display: none }
+      .small { display: inline }
+    }
+  </style>
+  <g class="small">
+    <circle cx="32" cy="32" r="30" fill="#f8e9ce" stroke="#211d17" stroke-width="4"/>
+    <circle cx="32" cy="32" r="23" fill="#e3b46e" stroke="#211d17" stroke-width="4"/>
+    <path fill="#211d17" d="M10 24h44v4H10zM10 32h44v4H10zM11 40h42l-3 5H14zM16 48h32l-7 6H23z"/>
+  </g>
+  <g class="full">
+  <g stroke="#211d17">
+    <circle cx="32" cy="32" r="30.5" fill="#f8e9ce" stroke-width="2.5"/>
+    <circle cx="32" cy="32" r="26.5" fill="none" stroke-width="1.5"/>
+    <circle cx="32" cy="32" r="22.5" fill="#e3b46e" stroke-width="3"/>
+  </g>
+  <path fill="#211d17" d="M11 24h42v1.5H11zM10 29h44v2H10zM10 34h44v2.5H10zM11 39h42l-1.5 3h-39zM14 44h36l-3 3.5H17zM19 49h26l-5 4H24z"/>
+  </g>
+</svg>
