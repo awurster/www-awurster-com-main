@@ -26,6 +26,15 @@ export default function Home() {
           <strong>Flow</strong><span>Four-track sampler &amp; sequencer · Shipped</span><FiArrowUpRight size={32}/>
         </div>
       </a>
+      <a href="/log-lab/" className={styles.project}>
+        <div className={styles.row}>
+          <svg width="37" height="36" viewBox="0 0 37 36" aria-hidden="true">
+            <path d="M3 8h31M3 17h31M3 26h31" stroke="currentColor" strokeWidth="2" fill="none"/>
+            {[8,18,28].map((x,i)=><circle key={x} cx={x} cy={8+i*9} r="3" fill="currentColor"/>)}
+          </svg>
+          <strong>LogLab</strong><span>Local log investigation · Prototype</span><FiArrowUpRight size={32}/>
+        </div>
+      </a>
     </div>
     <nav aria-label="Social and contact">
       <a href="https://www.linkedin.com/in/awurster-sec/" aria-label="LinkedIn" title="LinkedIn"><FaLinkedin/></a>

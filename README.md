@@ -10,3 +10,7 @@ Run npm ci and npm run pages:build. Use .vercel/output/static as the Cloudflare 
 ## Flow
 
 The Flow row links directly to /flow. Pages serves public/flow.html as a standalone instrument. Copy only the approved public/index.html from awurster/flow after staging review. Keep this file byte-identical to the reviewed source. Do not proxy the staging branch. Check the preview homepage, /flow and /tocar before merging.
+
+## LogLab
+
+The homepage links to /log-lab/ (directory index; Cloudflare Pages canonicalizes the extensionless URL). The standalone static app under public/log-lab/ is vendored from https://github.com/awurster/simple-py-log-parser at commit 898683bfd81664b8fe7a53f5a32ce9d1cfa280c5. Keep the six deployed app files byte-identical to reviewed upstream source, preserve GPLv3 license, and update the provenance when changing versions. No case data, original reference files, or test data beyond the app's built-in synthetic sample. Prototype, not a production SIEM. Check homepage, /log-lab/, import, export, theme, local-only behavior, and existing /flow and /tocar routes in preview before production.
